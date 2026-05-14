@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Gallery</title>
+
+<style>
+
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:white;
+}
+
+.container{
+  display:flex;
+  height:100vh;
+}
+
+.left{
+  width:30%;
+  background:#1a1a1a;
+  padding:20px;
+  border-right:2px solid #333;
+}
+
+.car{
+  background:#222;
+  padding:15px;
+  margin-bottom:10px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.car:hover{
+  background:#444;
+}
+
+.right{
+  width:65%;
+  background:#000;
+}
+
+iframe{
+  width:100%;
+  height:100vh;
+  border:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="left">
+
+    <div class="car" onclick="showPDF('rahat.pdf')">
+      BMW PDF
+    </div>
+
+    <div class="car" onclick="showPDF('rahat 2.pdf')">
+      AUDI PDF
+    </div>
+
+    <div class="car" onclick="showPDF('rahat 3.pdf')">
+      FERRARI PDF
+    </div>
+
+  </div>
+
+  <div class="right">
+
+    <iframe id="pdfViewer" src="bmw.pdf"></iframe>
+
+  </div>
+
+</div>
+
+<script>
+
+function showPDF(pdfName){
+
+  document.getElementById("pdfViewer").src = pdfName;
+
+}
+
+</script>
+
+</body>
+</html>
